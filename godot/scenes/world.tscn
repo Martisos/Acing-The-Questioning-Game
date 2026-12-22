@@ -11,5 +11,10 @@ repeat_size = Vector2(4608, 0)
 repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1222402554]
-position = Vector2(2304, 324)
+position = Vector2(2304, 319)
+scale = Vector2(1, 1.0154321)
 texture = ExtResource("1_nnsk1")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=945633196]
+position = Vector2(2344, 59)
+zoom = Vector2(0.07, 0.07)
