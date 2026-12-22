@@ -10,7 +10,7 @@ enum Emotion { NORMAL, STRESSING }
 func get_bbcode_text(separate_with_newline: bool = false) -> String:
 	var lines: Array[String] = []
 	for i in sentences.size():
-		var sentence := sentences[i]
+		var sentence: TestimonySentence = sentences[i]
 		if sentence != null:
 			lines.append(sentence.get_bbcode_text(i))
 	
