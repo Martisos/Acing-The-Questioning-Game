@@ -7,3 +7,93 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Dialogue" type="Node" parent="." unique_id=144020990]
+
+[node name="ColorRect" type="ColorRect" parent="Dialogue" unique_id=1481586153]
+offset_left = 139.0
+offset_top = 452.0
+offset_right = 1152.0
+offset_bottom = 631.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Dialogue" unique_id=896317377]
+offset_left = 142.0
+offset_top = 455.0
+offset_right = 1152.0
+offset_bottom = 628.0
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Dialogue" unique_id=506247592]
+offset_left = 145.0
+offset_top = 458.0
+offset_right = 1152.0
+offset_bottom = 625.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="Name" type="Node" parent="." unique_id=39023214]
+
+[node name="ColorRect" type="ColorRect" parent="Name" unique_id=28362091]
+offset_left = 752.0
+offset_top = 17.0
+offset_right = 1152.0
+offset_bottom = 93.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Name" unique_id=822137850]
+offset_left = 755.0
+offset_top = 20.0
+offset_right = 1152.0
+offset_bottom = 90.0
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Name" unique_id=1959127356]
+offset_left = 758.0
+offset_top = 23.0
+offset_right = 1152.0
+offset_bottom = 87.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="Evidence" type="Node" parent="." unique_id=1288711329]
+
+[node name="ColorRect" type="ColorRect" parent="Evidence" unique_id=501465207]
+offset_top = 17.0
+offset_right = 120.0
+offset_bottom = 631.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Evidence" unique_id=1569778966]
+offset_top = 20.0
+offset_right = 117.0
+offset_bottom = 628.0
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Evidence" unique_id=794867588]
+offset_top = 23.0
+offset_right = 113.0
+offset_bottom = 624.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="SentenceNumber" type="Node" parent="." unique_id=1872176507]
+
+[node name="ColorRect" type="ColorRect" parent="SentenceNumber" unique_id=1189273616]
+offset_left = 912.0
+offset_top = 402.0
+offset_right = 1152.0
+offset_bottom = 452.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="SentenceNumber" unique_id=2113483633]
+offset_left = 916.0
+offset_top = 405.0
+offset_right = 1152.0
+offset_bottom = 455.0
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="SentenceNumber" unique_id=547868743]
+offset_left = 919.0
+offset_top = 408.0
+offset_right = 1152.0
+offset_bottom = 455.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
