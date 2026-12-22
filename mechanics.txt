@@ -1,0 +1,37 @@
+4 people with a testimony (2-3)
+player can talk with every character whenever they want. Like spinning menu. 
+Every character needs at least 2 sprites (normal, stressing), but it would be cool to have more ig.
+
+
+GAME-WORLD-MENU:
+---------
+awesome sketch in txt:
+o - person
+x - player
+
+    o
+
+o   x   o
+
+    o
+
+UI:
+Two arrows that will rotate the player to other person
+Maybe indicator that shows to who player is talking rn
+
+---------
+
+
+QUESTIONING:
+---------
+Every character will have some testimonies.
+Each testimony has 3-5 pages
+Each page has 1-2 sentences.
+Each sentence has parts that player can check with an evidence
+
+example: "Naaah, I was fishing. Yesterday I was in the forest so I couldn't have been at the theater",
+"I couldn't have been at the theater" is the part where player can shoot for example "guest list" idk.
+
+After showing a good evidence to good part, the person will change their testimony to a new one.
+They might give a new evidence / information.
+---------
