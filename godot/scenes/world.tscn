@@ -3,10 +3,39 @@
 [ext_resource type="Texture2D" uid="uid://bmiepb3kdn0na" path="res://textures/bg/test-bg.png" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://rfuwilc1pt7f" path="res://scripts/world.gd" id="1_rwgxs"]
 [ext_resource type="PackedScene" uid="uid://vgai0y1p0vpb" path="res://scenes/testimony_ui.tscn" id="3_4wyf3"]
+[ext_resource type="Script" uid="uid://dwljqunpr0djh" path="res://scripts/classes/character_data.gd" id="4_i7141"]
 [ext_resource type="PackedScene" uid="uid://b1eykg5e4ed7f" path="res://scenes/Character.tscn" id="4_k0juu"]
+[ext_resource type="Texture2D" uid="uid://dmr171stasg8q" path="res://textures/characters/mysteryGuy.png" id="5_4mrxx"]
+[ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="6_7r4gi"]
 
-[node name="World" type="Node2D" unique_id=359539552]
+[sub_resource type="Resource" id="Resource_l74tp"]
+script = ExtResource("4_i7141")
+id = "mysteryG"
+display_name = "Mystery   Guy"
+sprite_normal = ExtResource("5_4mrxx")
+metadata/_custom_type_script = "uid://dwljqunpr0djh"
+
+[sub_resource type="Resource" id="Resource_i7141"]
+script = ExtResource("4_i7141")
+id = "woman"
+display_name = "Woman 2"
+metadata/_custom_type_script = "uid://dwljqunpr0djh"
+
+[sub_resource type="Resource" id="Resource_4mrxx"]
+script = ExtResource("4_i7141")
+id = "dude"
+display_name = "The Dude 3"
+metadata/_custom_type_script = "uid://dwljqunpr0djh"
+
+[sub_resource type="Resource" id="Resource_7r4gi"]
+script = ExtResource("4_i7141")
+id = "woman4"
+display_name = "Woman 4"
+metadata/_custom_type_script = "uid://dwljqunpr0djh"
+
+[node name="World" type="Node2D" unique_id=359539552 node_paths=PackedStringArray("characters")]
 script = ExtResource("1_rwgxs")
+characters = [NodePath("CharactersLayer/Character"), NodePath("CharactersLayer/Character4"), NodePath("CharactersLayer/Character3"), NodePath("CharactersLayer/Character2")]
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1651030343]
 repeat_size = Vector2(4608, 0)
@@ -27,24 +56,29 @@ offset_left = 605.0
 offset_top = 325.0
 offset_right = 605.0
 offset_bottom = 325.0
+data = SubResource("Resource_l74tp")
 
 [node name="Character2" parent="CharactersLayer" unique_id=1103929 instance=ExtResource("4_k0juu")]
 offset_left = 1757.0
 offset_top = 325.0
 offset_right = 1757.0
 offset_bottom = 325.0
+data = SubResource("Resource_i7141")
 
 [node name="Character3" parent="CharactersLayer" unique_id=286237733 instance=ExtResource("4_k0juu")]
 offset_left = 2909.0
 offset_top = 325.0
 offset_right = 2909.0
 offset_bottom = 325.0
+data = SubResource("Resource_4mrxx")
 
 [node name="Character4" parent="CharactersLayer" unique_id=622261835 instance=ExtResource("4_k0juu")]
 offset_left = 4061.0
 offset_top = 325.0
 offset_right = 4061.0
 offset_bottom = 325.0
+data = SubResource("Resource_7r4gi")
 
 [node name="TestimonyUI" parent="." unique_id=579909498 instance=ExtResource("3_4wyf3")]
-visible = true
+
+[connection signal="character_focused" from="." to="TestimonyUI" method="show_character"]

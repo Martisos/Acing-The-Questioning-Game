@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://vgai0y1p0vpb"]
 
+[ext_resource type="Script" uid="uid://blyehbl1r0xbj" path="res://scripts/testimony_ui.gd" id="1_xy7na"]
+
 [node name="TestimonyUI" type="CanvasLayer" unique_id=2106166242]
-visible = false
+script = ExtResource("1_xy7na")
 
 [node name="Dialogue" type="Control" parent="." unique_id=1318572378]
 layout_mode = 3
