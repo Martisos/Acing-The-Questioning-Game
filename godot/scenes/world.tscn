@@ -1,3 +1,13 @@
 [gd_scene format=3 uid="uid://coy6s4ehmtv6w"]
 
+[ext_resource type="Texture2D" uid="uid://bmiepb3kdn0na" path="res://textures/bg/test-bg.png" id="1_nnsk1"]
+
 [node name="World" type="Node2D" unique_id=359539552]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1651030343]
+repeat_size = Vector2(4608, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1222402554]
+position = Vector2(2304, 324)
+texture = ExtResource("1_nnsk1")
