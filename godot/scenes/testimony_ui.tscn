@@ -4,10 +4,11 @@
 [ext_resource type="Script" uid="uid://nmpyomylpqh5" path="res://scripts/classes/evidence_data.gd" id="2_avo15"]
 [ext_resource type="Resource" uid="uid://deyg6ieasiuoh" path="res://evidences/test1.tres" id="3_ge6rw"]
 [ext_resource type="Resource" uid="uid://13jnyakqsn83" path="res://evidences/test2.tres" id="4_ceyxm"]
+[ext_resource type="Resource" uid="uid://iqvyt7nre6av" path="res://evidences/test3.tres" id="5_ge6rw"]
 
 [node name="TestimonyUI" type="CanvasLayer" unique_id=2106166242]
 script = ExtResource("1_xy7na")
-starting_evidences = Array[ExtResource("2_avo15")]([ExtResource("3_ge6rw"), ExtResource("4_ceyxm")])
+starting_evidences = Array[ExtResource("2_avo15")]([ExtResource("3_ge6rw"), ExtResource("4_ceyxm"), ExtResource("5_ge6rw")])
 
 [node name="Dialogue" type="Control" parent="." unique_id=1318572378]
 layout_mode = 3

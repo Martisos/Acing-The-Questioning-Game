@@ -126,11 +126,9 @@ func set_dialogue_text(new_text: String) -> void:
 		whole_text += char
 		text_label.text = whole_text
 		await get_tree().create_timer(0.1).timeout
-		
 
 func _on_evidence_clicked(clicked_panel: EvidencePanel) -> void:
 	selected_evidence = clicked_panel.data
-	print("something is not working, fix it tomorrow")
 	
 	for child in evidence_list.get_children():
 		if child is EvidencePanel:
