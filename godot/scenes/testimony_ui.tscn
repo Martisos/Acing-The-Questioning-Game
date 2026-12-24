@@ -40,15 +40,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 6
-theme_override_constants/margin_top = 6
-theme_override_constants/margin_right = 6
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 
 [node name="TextLabel" type="RichTextLabel" parent="Dialogue/ColorRect3/MarginContainer" unique_id=2119057811]
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 38
-text = "I was in the theatre last night. It was quite nice"
 
 [node name="Name" type="Control" parent="." unique_id=180657414]
 layout_mode = 3
@@ -83,7 +82,6 @@ layout_mode = 0
 offset_right = 394.0
 offset_bottom = 64.0
 theme_override_font_sizes/normal_font_size = 32
-text = "John Danganronpa"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -112,6 +110,25 @@ offset_right = 113.0
 offset_bottom = 624.0
 color = Color(0.02745098, 0.03137255, 0.1764706, 1)
 
+[node name="MarginContainer" type="MarginContainer" parent="Evidence/ColorRect3" unique_id=971181877]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Evidence/ColorRect3/MarginContainer" unique_id=2084899546]
+layout_mode = 2
+
+[node name="EvidenceList" type="VBoxContainer" parent="Evidence/ColorRect3/MarginContainer/ScrollContainer" unique_id=1887068783]
+layout_mode = 2
+theme_override_constants/separation = 25
+
 [node name="SentenceNumber" type="Control" parent="." unique_id=700454676]
 layout_mode = 3
 anchors_preset = 0
@@ -139,3 +156,52 @@ offset_top = 408.0
 offset_right = 1152.0
 offset_bottom = 455.0
 color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="SentenceNumber/ColorRect3" unique_id=1444915351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SentenceNumber/ColorRect3/MarginContainer" unique_id=835933189]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 15
+
+[node name="ColorRect4" type="ColorRect" parent="SentenceNumber/ColorRect3/MarginContainer/HBoxContainer" unique_id=458751961]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="SentenceNumber/ColorRect3/MarginContainer/HBoxContainer" unique_id=1382190709]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="SentenceNumber/ColorRect3/MarginContainer/HBoxContainer" unique_id=1824349792]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="SentenceNumber/ColorRect3/MarginContainer/HBoxContainer" unique_id=674059516]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="SentenceNumber/ColorRect3/MarginContainer/HBoxContainer" unique_id=1522873249]
+custom_minimum_size = Vector2(30, 30)
+custom_maximum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)

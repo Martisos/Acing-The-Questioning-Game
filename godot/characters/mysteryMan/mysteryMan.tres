@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://wjj77j6ifleb"]
+
+[ext_resource type="Script" uid="uid://dwljqunpr0djh" path="res://scripts/classes/character_data.gd" id="1_3qfbt"]
+[ext_resource type="Texture2D" uid="uid://dmr171stasg8q" path="res://textures/characters/mysteryGuy.png" id="2_4kggt"]
+[ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="2_80keg"]
+
+[resource]
+script = ExtResource("1_3qfbt")
+id = "mysteryMan"
+display_name = "John Mystery"
+sprite_normal = ExtResource("2_4kggt")
+metadata/_custom_type_script = "uid://dwljqunpr0djh"

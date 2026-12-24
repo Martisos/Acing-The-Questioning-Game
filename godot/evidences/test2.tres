@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EvidenceData" format=3 uid="uid://13jnyakqsn83"]
+
+[ext_resource type="Texture2D" uid="uid://c31eh3e7jocjk" path="res://icon.svg" id="1_1y8s5"]
+[ext_resource type="Script" uid="uid://nmpyomylpqh5" path="res://scripts/classes/evidence_data.gd" id="2_ehoyj"]
+
+[resource]
+script = ExtResource("2_ehoyj")
+id = "test2"
+title = "Test Evidence 2"
+description = "This evidence is for a test"
+icon = ExtResource("1_1y8s5")
+metadata/_custom_type_script = "uid://nmpyomylpqh5"
