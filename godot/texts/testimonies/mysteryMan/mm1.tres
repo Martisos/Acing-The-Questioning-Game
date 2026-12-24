@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TestimonyData" format=3 uid="uid://4t8ibq4j8xor"]
+
+[ext_resource type="Script" uid="uid://bbiumby8rxb1k" path="res://scripts/classes/testimony_page.gd" id="1_fgwfj"]
+[ext_resource type="Resource" uid="uid://djh4lv71q1bsg" path="res://texts/pages/mysteryMan/mm1_1.tres" id="2_dcpj7"]
+[ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="2_xekr4"]
+
+[resource]
+script = ExtResource("2_xekr4")
+title = "Test first"
+pages = Array[ExtResource("1_fgwfj")]([ExtResource("2_dcpj7")])
+metadata/_custom_type_script = "uid://mocbg5mxxb2y"

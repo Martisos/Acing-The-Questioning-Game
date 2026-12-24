@@ -10,7 +10,8 @@ var current_page_index: int = 0
 var progress: Dictionary = {}
 var selected_evidence: EvidenceData
 
-var collected_evidence: Array[EvidenceData]
+@export var starting_evidences: Array[EvidenceData] = []
+var collected_evidence: Array[EvidenceData] = []
 
 var evidence_panel_scene:PackedScene =  preload("uid://ck0yma6ys71y8")
 
@@ -21,6 +22,9 @@ func _ready() -> void:
 	invisible_scrollbar_theme.set_stylebox("scroll", "VScrollBar", empty_stylebox)
 	invisible_scrollbar_theme.set_stylebox("scroll", "HScrollBar", empty_stylebox)
 	scroll.theme = invisible_scrollbar_theme
+	
+	for ev in starting_evidences:
+		add_evidence(ev)
 
 
 func show_character(character: Character) -> void:
@@ -43,7 +47,7 @@ func update_testimony_display() -> void:
 		text_label.text = "..."
 		return
 	
-	current_character._set_emotion(TestimonyPage.Emotion.NORMAL)
+	current_character.set_emotion(TestimonyPage.Emotion.NORMAL)
 	
 	var t_idx: int = progress[current_character.data.id]
 	var testimony: TestimonyData = testimonies[t_idx]
@@ -59,9 +63,11 @@ func update_testimony_display() -> void:
 
 func add_evidence(evidence: EvidenceData) -> void:
 	if evidence == null or evidence in collected_evidence:
+		print("null")
 		return
 	
 	collected_evidence.append(evidence)
+	print("added")
 	
 	var panel: EvidencePanel = evidence_panel_scene.instantiate() as EvidencePanel
 	evidence_list.add_child(panel)
@@ -70,6 +76,7 @@ func add_evidence(evidence: EvidenceData) -> void:
 	
 func _on_evidence_clicked(clicked_panel: EvidencePanel) -> void:
 	selected_evidence = clicked_panel.data
+	print("something is not working, fix it tomorrow")
 	
 	for child in evidence_list.get_children():
 		if child is EvidencePanel:

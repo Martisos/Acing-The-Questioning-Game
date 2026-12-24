@@ -27,3 +27,4 @@ func set_selected(is_selected: bool) -> void:
 
 func _on_pressed() -> void:
 	clicked.emit(self)
+	print("pressed")

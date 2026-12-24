@@ -6,9 +6,9 @@ extends Control
 @onready var sprite: Sprite2D = $Sprite2D
 
 func _ready() -> void:
-	_set_emotion(TestimonyPage.Emotion.NORMAL)
+	set_emotion(TestimonyPage.Emotion.NORMAL)
 
-func _set_emotion(emotion: TestimonyPage.Emotion) -> void:
+func set_emotion(emotion: TestimonyPage.Emotion) -> void:
 	if data == null:
 		return
 	sprite.texture = data.get_sprite(emotion)

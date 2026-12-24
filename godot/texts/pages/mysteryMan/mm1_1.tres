@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TestimonyPage" format=3 uid="uid://djh4lv71q1bsg"]
+
+[ext_resource type="Script" uid="uid://bbiumby8rxb1k" path="res://scripts/classes/testimony_page.gd" id="1_24v2t"]
+[ext_resource type="Resource" uid="uid://bcet0qdasdoey" path="res://texts/sentences/mysteryMan/mm1_1.tres" id="3_lufw4"]
+[ext_resource type="Script" uid="uid://cr2kddghuv7fs" path="res://scripts/classes/testimony_sentence.gd" id="3_tgxpk"]
+
+[resource]
+script = ExtResource("1_24v2t")
+sentences = Array[ExtResource("3_tgxpk")]([ExtResource("3_lufw4")])
+metadata/_custom_type_script = "uid://bbiumby8rxb1k"
