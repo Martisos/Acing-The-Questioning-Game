@@ -10,5 +10,6 @@ script = ExtResource("1_3qfbt")
 id = "mysteryMan"
 display_name = "John Mystery"
 sprite_normal = ExtResource("2_4kggt")
+wrong_evidence_lines = Array[String](["Nope, try harder."])
 testimonies = Array[ExtResource("2_80keg")]([ExtResource("4_4kggt")])
 metadata/_custom_type_script = "uid://dwljqunpr0djh"

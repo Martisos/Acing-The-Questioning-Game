@@ -23,7 +23,7 @@ func _refresh_panel() -> void:
 	set_selected(false)
 
 func set_selected(is_selected: bool) -> void:
-	modulate = Color("b0befaff") if data.is_selected else Color.WHITE
+	modulate = Color("b0befaff") if is_selected else Color.WHITE
 
 func _on_pressed() -> void:
 	clicked.emit(self)

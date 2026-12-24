@@ -16,6 +16,7 @@ func is_evidence_correct(evidence: EvidenceData) -> bool:
 	if evidence == null:
 		return false
 	for accepted in accepted_evidences:
+		
 		if accepted != null and (accepted == evidence or accepted.id == evidence.id):
 			return true
 	return false

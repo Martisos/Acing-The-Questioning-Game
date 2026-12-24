@@ -18,7 +18,7 @@ extends Resource
 func get_sprite(emotion: TestimonyPage.Emotion) -> Texture2D:
 	match emotion:
 		TestimonyPage.Emotion.STRESSING:
-			return sprite_stressing if sprite_stressing else sprite_stressing
+			return sprite_stressing if sprite_stressing else sprite_normal
 		_:
 			return sprite_normal
 
