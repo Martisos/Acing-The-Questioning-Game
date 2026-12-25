@@ -15,6 +15,13 @@ var collected_evidence: Array[EvidenceData] = []
 
 var evidence_panel_scene:PackedScene =  preload("uid://ck0yma6ys71y8")
 
+#modes are cool but they do not work
+# so its not cool for now
+enum Mode { TESTIMONY, TYPING_REACTION, WAITING_PROCEED}
+var current_mode: Mode = Mode.TESTIMONY
+var typewritter_tween: Tween = null
+
+
 func _ready() -> void:
 	text_label.bbcode_enabled = true
 	var invisible_scrollbar_theme = Theme.new()
@@ -30,8 +37,12 @@ func _ready() -> void:
 		add_evidence(ev)
 
 func _on_part_clicked(meta: Variant) -> void:
-	print("clicked ", meta, "; evidence: ", selected_evidence)
+	
+	if current_mode != Mode.TESTIMONY:
+		return
+	
 	if selected_evidence == null or current_character == null:
+		print("nope - null")
 		return
 	
 	var cords: PackedStringArray = String(meta).split(":")
@@ -43,9 +54,7 @@ func _on_part_clicked(meta: Variant) -> void:
 	var clicked_part: TestimonyPart = page.sentences[s_idx].parts[p_idx]
 	
 	if clicked_part.is_evidence_correct(selected_evidence):
-		print("yup")
 		current_character.set_emotion(TestimonyPage.Emotion.STRESSING)
-		set_dialogue_text(clicked_part.success_reaction)
 		
 		if clicked_part.unlock_evidence != null:
 			add_evidence(clicked_part.unlock_evidence)
@@ -55,27 +64,22 @@ func _on_part_clicked(meta: Variant) -> void:
 			if next_idx < current_character.data.testimonies.size():
 				progress[current_character.data.id] = next_idx
 				current_page_index = 0
-				
-				#await only for testing
-				#TODO: change to input later
-				await get_tree().create_timer(2).timeout
-				update_testimony_display()
+		
+		start_reaction(clicked_part.success_reaction)
 	else:
-		print("no thats wrong")
 		var char_at_click: Character = current_character
 		current_character.set_emotion(TestimonyPage.Emotion.NORMAL)
-		set_dialogue_text(current_character.data.get_random_wrong_line())
-		
-		#await only for testing
-		#TODO: change to input later
-		await get_tree().create_timer(2).timeout
-		if current_character == char_at_click:
-			update_testimony_display()
+		start_reaction(char_at_click.data.get_random_wrong_line())
 		
 
 func show_character(character: Character) -> void:
 	if character == null or character.data == null:
 		return
+	
+	if typewritter_tween != null:
+		typewritter_tween.kill()
+	current_mode = Mode.TESTIMONY
+	
 	
 	current_character = character
 	current_page_index = 0
@@ -104,6 +108,7 @@ func update_testimony_display() -> void:
 		
 	var page: TestimonyPage = testimony.pages[current_page_index]
 	
+	text_label.visible_characters = -1
 	text_label.text = page.get_bbcode_text()
 	current_character.set_emotion(page.emotion)
 
@@ -127,9 +132,47 @@ func set_dialogue_text(new_text: String) -> void:
 		text_label.text = whole_text
 		await get_tree().create_timer(0.1).timeout
 
+func start_reaction(reaction_text: String) -> void:
+	current_mode = Mode.TYPING_REACTION
+	text_label.text = reaction_text
+	text_label.visible_characters = 0
+	
+	var total_chars: int = text_label.get_total_character_count()
+	if total_chars == 0:
+		current_mode = Mode.WAITING_PROCEED
+		return
+	
+	if typewritter_tween != null:
+		typewritter_tween.kill()
+	
+	typewritter_tween = create_tween()
+	typewritter_tween.tween_property(text_label, "visible_characters", total_chars, total_chars * 0.03)
+	typewritter_tween.finished.connect(func():
+		if current_mode == Mode.TYPING_REACTION:
+			text_label.visible_characters = -1
+			current_mode = Mode.WAITING_PROCEED
+	)
+
 func _on_evidence_clicked(clicked_panel: EvidencePanel) -> void:
 	selected_evidence = clicked_panel.data
 	
 	for child in evidence_list.get_children():
 		if child is EvidencePanel:
 			child.set_selected(child == clicked_panel)
+
+func _input(event: InputEvent) -> void:
+	if current_mode == Mode.TESTIMONY:
+		return
+	
+	if event.is_action_pressed("dialogue_proceed"):
+		get_viewport().set_input_as_handled()
+		
+		if current_mode == Mode.TYPING_REACTION:
+			if typewritter_tween != null:
+				typewritter_tween.kill()
+			text_label.visible_characters = -1
+			current_mode = Mode.WAITING_PROCEED
+	
+		elif current_mode == Mode.WAITING_PROCEED:
+			current_mode = Mode.TESTIMONY
+			update_testimony_display()
