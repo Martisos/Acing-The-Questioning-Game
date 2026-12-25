@@ -15,8 +15,9 @@ var collected_evidence: Array[EvidenceData] = []
 
 var evidence_panel_scene:PackedScene =  preload("uid://ck0yma6ys71y8")
 
-#modes are cool but they do not work
-# so its not cool for now
+# modes are cool and now they work
+# its so cool
+# yeah i forgot to delete those lines before commiting
 enum Mode { TESTIMONY, TYPING_REACTION, WAITING_PROCEED}
 var current_mode: Mode = Mode.TESTIMONY
 var typewritter_tween: Tween = null
@@ -65,11 +66,11 @@ func _on_part_clicked(meta: Variant) -> void:
 				progress[current_character.data.id] = next_idx
 				current_page_index = 0
 		
-		start_reaction(clicked_part.success_reaction)
+		play_typewriter(clicked_part.success_reaction, true)
 	else:
 		var char_at_click: Character = current_character
 		current_character.set_emotion(TestimonyPage.Emotion.NORMAL)
-		start_reaction(char_at_click.data.get_random_wrong_line())
+		play_typewriter(char_at_click.data.get_random_wrong_line(), true)
 		
 
 func show_character(character: Character) -> void:
@@ -108,9 +109,8 @@ func update_testimony_display() -> void:
 		
 	var page: TestimonyPage = testimony.pages[current_page_index]
 	
-	text_label.visible_characters = -1
-	text_label.text = page.get_bbcode_text()
 	current_character.set_emotion(page.emotion)
+	play_typewriter(page.get_bbcode_text(), false)
 
 func add_evidence(evidence: EvidenceData) -> void:
 	if evidence == null or evidence in collected_evidence:
@@ -132,18 +132,21 @@ func set_dialogue_text(new_text: String) -> void:
 		text_label.text = whole_text
 		await get_tree().create_timer(0.1).timeout
 
-func start_reaction(reaction_text: String) -> void:
-	current_mode = Mode.TYPING_REACTION
-	text_label.text = reaction_text
+
+func play_typewriter(new_text: String, is_reaction: bool) -> void:
+	if typewritter_tween != null:
+		typewritter_tween.kill()
+	
+	current_mode = Mode.TYPING_REACTION if is_reaction else Mode.TESTIMONY
+	text_label.text = new_text
 	text_label.visible_characters = 0
 	
 	var total_chars: int = text_label.get_total_character_count()
 	if total_chars == 0:
-		current_mode = Mode.WAITING_PROCEED
+		text_label.visible_characters = -1
+		if is_reaction:
+			current_mode = Mode.WAITING_PROCEED
 		return
-	
-	if typewritter_tween != null:
-		typewritter_tween.kill()
 	
 	typewritter_tween = create_tween()
 	typewritter_tween.tween_property(text_label, "visible_characters", total_chars, total_chars * 0.03)
@@ -152,6 +155,7 @@ func start_reaction(reaction_text: String) -> void:
 			text_label.visible_characters = -1
 			current_mode = Mode.WAITING_PROCEED
 	)
+	
 
 func _on_evidence_clicked(clicked_panel: EvidencePanel) -> void:
 	selected_evidence = clicked_panel.data
