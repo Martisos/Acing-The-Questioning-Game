@@ -15,12 +15,10 @@ var collected_evidence: Array[EvidenceData] = []
 
 var evidence_panel_scene:PackedScene =  preload("uid://ck0yma6ys71y8")
 
-# modes are cool and now they work
-# its so cool
-# yeah i forgot to delete those lines before commiting
 enum Mode { TESTIMONY, TYPING_REACTION, WAITING_PROCEED}
 var current_mode: Mode = Mode.TESTIMONY
 var typewritter_tween: Tween = null
+
 
 
 func _ready() -> void:

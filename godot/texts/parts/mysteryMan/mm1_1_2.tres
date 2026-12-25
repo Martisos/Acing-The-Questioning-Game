@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TestimonyPart" format=3 uid="uid://d1vdihd6w00eq"]
+
+[ext_resource type="Script" uid="uid://nmpyomylpqh5" path="res://scripts/classes/evidence_data.gd" id="1_6oe0h"]
+[ext_resource type="Script" uid="uid://qgn7tnqy110r" path="res://scripts/classes/testimony_part.gd" id="2_jmhr2"]
+
+[resource]
+script = ExtResource("2_jmhr2")
+text = "Truth Nuke *BOOOOM*"
+clickable = false
+metadata/_custom_type_script = "uid://qgn7tnqy110r"

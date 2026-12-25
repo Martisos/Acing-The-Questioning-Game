@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://qgn7tnqy110r" path="res://scripts/classes/testimony_part.gd" id="1_lufw4"]
 [ext_resource type="Resource" uid="uid://drddixjpk2ntx" path="res://texts/parts/mysteryMan/mm1_1_1.tres" id="2_3a4o0"]
+[ext_resource type="Resource" uid="uid://d1vdihd6w00eq" path="res://texts/parts/mysteryMan/mm1_1_2.tres" id="3_2v5ru"]
 [ext_resource type="Script" uid="uid://cr2kddghuv7fs" path="res://scripts/classes/testimony_sentence.gd" id="3_tgxpk"]
 
 [resource]
 script = ExtResource("3_tgxpk")
-parts = Array[ExtResource("1_lufw4")]([ExtResource("2_3a4o0")])
+parts = Array[ExtResource("1_lufw4")]([ExtResource("2_3a4o0"), ExtResource("3_2v5ru")])
 metadata/_custom_type_script = "uid://cr2kddghuv7fs"
