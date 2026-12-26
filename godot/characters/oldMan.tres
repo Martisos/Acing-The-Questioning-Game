@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://d0ohqo71yrq6i"]
+
+[ext_resource type="Script" uid="uid://dwljqunpr0djh" path="res://scripts/classes/character_data.gd" id="1_rh2h7"]
+[ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="2_tnly3"]
+
+[resource]
+script = ExtResource("1_rh2h7")
+id = "oldMan"
+display_name = "Joe King"
+metadata/_custom_type_script = "uid://dwljqunpr0djh"

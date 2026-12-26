@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://wjj77j6ifleb"]
+
+[ext_resource type="Script" uid="uid://dwljqunpr0djh" path="res://scripts/classes/character_data.gd" id="1_rtddf"]
+[ext_resource type="Texture2D" uid="uid://dmr171stasg8q" path="res://textures/characters/mysteryGuy.png" id="2_3xnsk"]
+[ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="2_whmnw"]
+[ext_resource type="Texture2D" uid="uid://c31eh3e7jocjk" path="res://icon.svg" id="3_jqsv3"]
+[ext_resource type="Resource" uid="uid://4t8ibq4j8xor" path="res://texts/testimonies/mysteryMan/mm1.tres" id="5_oyc58"]
+
+[resource]
+script = ExtResource("1_rtddf")
+id = "candidate"
+display_name = "Ken Didate"
+sprite_normal = ExtResource("2_3xnsk")
+sprite_stressing = ExtResource("3_jqsv3")
+wrong_evidence_lines = Array[String](["Nope, try harder."])
+testimonies = Array[ExtResource("2_whmnw")]([ExtResource("5_oyc58")])
+metadata/_custom_type_script = "uid://dwljqunpr0djh"

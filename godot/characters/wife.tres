@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://crlohhfouo1to"]
+
+[ext_resource type="Script" uid="uid://dwljqunpr0djh" path="res://scripts/classes/character_data.gd" id="1_31wit"]
+[ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="2_oonw7"]
+
+[resource]
+script = ExtResource("1_31wit")
+id = "wife"
+display_name = "Maya Orswaiv"
+metadata/_custom_type_script = "uid://dwljqunpr0djh"
