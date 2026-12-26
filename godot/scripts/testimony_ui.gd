@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var name_label: RichTextLabel = $Name/ColorRect3/NameLabel
 @onready var scroll: ScrollContainer = $Evidence/ColorRect3/MarginContainer/ScrollContainer
 @onready var evidence_list: VBoxContainer = $Evidence/ColorRect3/MarginContainer/ScrollContainer/EvidenceList
+@onready var tooltip: PanelContainer = $Tooltip
 
 var current_character: Character = null
 var current_page_index: int = 0
@@ -122,6 +123,15 @@ func add_evidence(evidence: EvidenceData) -> void:
 	evidence_list.add_child(panel)
 	panel.setup(evidence)
 	panel.clicked.connect(_on_evidence_clicked)
+	panel.hovered.connect(_on_evidence_hovered)
+	panel.unhovered.connect(_on_evidence_unhovered)
+
+func _on_evidence_hovered(panel: EvidencePanel) -> void:
+	tooltip.change_evidence(panel.data.title, panel.data.description)
+	tooltip.toggle(true)
+
+func _on_evidence_unhovered(_panel: EvidencePanel) -> void:
+	tooltip.toggle(false)
 
 func set_dialogue_text(new_text: String) -> void:
 	var whole_text: String = ""

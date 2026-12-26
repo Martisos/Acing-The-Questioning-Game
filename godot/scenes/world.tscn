@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dwljqunpr0djh" path="res://scripts/classes/character_data.gd" id="4_i7141"]
 [ext_resource type="PackedScene" uid="uid://b1eykg5e4ed7f" path="res://scenes/Character.tscn" id="4_k0juu"]
 [ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="6_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://b5sowpf7kevj7" path="res://scenes/tooltip.tscn" id="8_4mrxx"]
 
 [sub_resource type="Resource" id="Resource_i7141"]
 script = ExtResource("4_i7141")
@@ -38,6 +39,8 @@ repeat_times = 2
 position = Vector2(2304, 319)
 scale = Vector2(1, 1.0154321)
 texture = ExtResource("1_nnsk1")
+
+[node name="Tooltip" parent="." unique_id=1461944383 instance=ExtResource("8_4mrxx")]
 
 [node name="CharactersLayer" type="Parallax2D" parent="." unique_id=2023111680]
 scroll_scale = Vector2(1.1, 1.1)
