@@ -10,9 +10,8 @@
 [ext_resource type="Resource" uid="uid://di73uuhv7nlto" path="res://evidences/profile_deputy.tres" id="7_jcefv"]
 [ext_resource type="Resource" uid="uid://vv7j5mupapn1" path="res://evidences/profile_oldMan.tres" id="8_4feaf"]
 [ext_resource type="Resource" uid="uid://csbq7b0j2xqjm" path="res://evidences/profile_wife.tres" id="9_id53s"]
-[ext_resource type="FontFile" uid="uid://dsd6tdqj5j7qk" path="res://font/ELEGANT TYPEWRITER Regular.ttf" id="10_id53s"]
-[ext_resource type="FontFile" uid="uid://cbl5lgbyxnevc" path="res://font/ELEGANT TYPEWRITER Bold.ttf" id="11_yl5j8"]
-[ext_resource type="FontFile" uid="uid://bdu6oukcykvsd" path="res://font/ELEGANT TYPEWRITER Italic.ttf" id="12_bunb5"]
+[ext_resource type="FontFile" uid="uid://c0by4rcnbgac8" path="res://font/JMH Typewriter.otf" id="10_yl5j8"]
+[ext_resource type="FontFile" uid="uid://dh80jtc877uw7" path="res://font/JMH Typewriter-Bold.ttf" id="11_bunb5"]
 
 [node name="TestimonyUI" type="CanvasLayer" unique_id=2106166242]
 script = ExtResource("1_xy7na")
@@ -60,9 +59,8 @@ theme_override_constants/margin_bottom = 12
 
 [node name="TextLabel" type="RichTextLabel" parent="Dialogue/ColorRect3/MarginContainer" unique_id=2119057811]
 layout_mode = 2
-theme_override_fonts/normal_font = ExtResource("10_id53s")
-theme_override_fonts/bold_font = ExtResource("11_yl5j8")
-theme_override_fonts/bold_italics_font = ExtResource("12_bunb5")
+theme_override_fonts/normal_font = ExtResource("10_yl5j8")
+theme_override_fonts/bold_italics_font = ExtResource("11_bunb5")
 theme_override_font_sizes/normal_font_size = 38
 visible_characters_behavior = 1
 
@@ -98,9 +96,8 @@ color = Color(0.02745098, 0.03137255, 0.1764706, 1)
 layout_mode = 0
 offset_right = 394.0
 offset_bottom = 64.0
-theme_override_fonts/normal_font = ExtResource("10_id53s")
-theme_override_fonts/bold_font = ExtResource("11_yl5j8")
-theme_override_fonts/bold_italics_font = ExtResource("12_bunb5")
+theme_override_fonts/normal_font = ExtResource("10_yl5j8")
+theme_override_fonts/bold_italics_font = ExtResource("11_bunb5")
 theme_override_font_sizes/normal_font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1

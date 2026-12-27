@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cbl5lgbyxnevc"
-path="res://.godot/imported/ELEGANT TYPEWRITER Bold.ttf-59ae5bf2da10b0eb0303666c2d8313c1.fontdata"
+uid="uid://dh80jtc877uw7"
+path="res://.godot/imported/JMH Typewriter-Bold.ttf-adfbc09b685b370eecec8f85e6f49c5d.fontdata"
 
 [deps]
 
-source_file="res://font/ELEGANT TYPEWRITER Bold.ttf"
-dest_files=["res://.godot/imported/ELEGANT TYPEWRITER Bold.ttf-59ae5bf2da10b0eb0303666c2d8313c1.fontdata"]
+source_file="res://font/JMH Typewriter-Bold.ttf"
+dest_files=["res://.godot/imported/JMH Typewriter-Bold.ttf-adfbc09b685b370eecec8f85e6f49c5d.fontdata"]
 
 [params]
 
