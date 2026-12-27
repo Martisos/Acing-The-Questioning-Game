@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EvidenceData" format=3 uid="uid://vv7j5mupapn1"]
+
+[ext_resource type="Script" uid="uid://nmpyomylpqh5" path="res://scripts/classes/evidence_data.gd" id="1_jqj6g"]
+
+[resource]
+script = ExtResource("1_jqj6g")
+id = "profile_oldMan"
+title = "Joe King' Profile"
+metadata/_custom_type_script = "uid://nmpyomylpqh5"

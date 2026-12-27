@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TestimonySentence" format=3 uid="uid://d3c4ox3m7c377"]
+
+[ext_resource type="Script" uid="uid://qgn7tnqy110r" path="res://scripts/classes/testimony_part.gd" id="1_vbnl7"]
+[ext_resource type="Resource" uid="uid://bp8b6i14q401d" path="res://characters/texts/parts/candidate/c1_2_1_1.tres" id="2_gb1yx"]
+[ext_resource type="Script" uid="uid://cr2kddghuv7fs" path="res://scripts/classes/testimony_sentence.gd" id="2_x84cp"]
+[ext_resource type="Resource" uid="uid://bvfbi48gs0o4s" path="res://characters/texts/parts/candidate/c1_2_1_2.tres" id="3_ifymt"]
+
+[resource]
+script = ExtResource("2_x84cp")
+parts = Array[ExtResource("1_vbnl7")]([ExtResource("2_gb1yx"), ExtResource("3_ifymt")])
+metadata/_custom_type_script = "uid://cr2kddghuv7fs"

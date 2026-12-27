@@ -5,6 +5,7 @@ extends CanvasLayer
 @onready var scroll: ScrollContainer = $Evidence/ColorRect3/MarginContainer/ScrollContainer
 @onready var evidence_list: VBoxContainer = $Evidence/ColorRect3/MarginContainer/ScrollContainer/EvidenceList
 @onready var tooltip: PanelContainer = $Tooltip
+@onready var pages_container: HBoxContainer = $"SentenceNumber/ColorRect3/MarginContainer/Pages Container"
 
 var current_character: Character = null
 var current_page_index: int = 0
@@ -110,6 +111,7 @@ func update_testimony_display() -> void:
 	
 	current_character.set_emotion(page.emotion)
 	play_typewriter(page.get_bbcode_text(), false)
+	update_pages_testimony()
 
 func add_evidence(evidence: EvidenceData) -> void:
 	if evidence == null or evidence in collected_evidence:
@@ -163,7 +165,40 @@ func play_typewriter(new_text: String, is_reaction: bool) -> void:
 			text_label.visible_characters = -1
 			current_mode = Mode.WAITING_PROCEED
 	)
+
+func update_pages_testimony() -> void:
+	for child in pages_container.get_children():
+		pages_container.remove_child(child)
+		child.queue_free()
 	
+	if current_character == null or current_character.data.testimonies.is_empty():
+		return
+	
+	var t_idx: int = progress[current_character.data.id]
+	var testimony: TestimonyData = current_character.data.testimonies[t_idx]
+	if testimony == null:
+		return
+	
+	for i in testimony.pages.size():
+		var rect: ColorRect = ColorRect.new()
+		rect.custom_minimum_size = Vector2(30,30)
+		rect.custom_maximum_size = Vector2(30,30)
+		
+		if i == current_page_index:
+			rect.color = Color("d9d9d9")
+		else:
+			rect.color = Color(Color("d9d9d9"), 0.4)
+		
+		rect.gui_input.connect(func(event: InputEvent):
+			if current_mode == Mode.TESTIMONY\
+			and event is InputEventMouseButton\
+			and event.pressed\
+			and event.button_index == MOUSE_BUTTON_LEFT:
+				if current_page_index != i:
+					current_page_index = i
+					update_testimony_display()
+		)
+		pages_container.add_child(rect)
 
 func _on_evidence_clicked(clicked_panel: EvidencePanel) -> void:
 	selected_evidence = clicked_panel.data
@@ -172,8 +207,28 @@ func _on_evidence_clicked(clicked_panel: EvidencePanel) -> void:
 		if child is EvidencePanel:
 			child.set_selected(child == clicked_panel)
 
+func change_page(direction: int) -> void:
+	if current_mode != Mode.TESTIMONY or current_character == null:
+		return
+	
+	var testimonies: Array[TestimonyData] = current_character.data.testimonies
+	if testimonies.is_empty():
+		return
+	
+	var t_idx: int = progress[current_character.data.id]
+	var pages_count: int = testimonies[t_idx].pages.size()
+	if pages_count <= 1:
+		return
+	
+	current_page_index = wrapi(current_page_index + direction, 0, pages_count)
+	update_testimony_display()
+
 func _input(event: InputEvent) -> void:
 	if current_mode == Mode.TESTIMONY:
+		if event.is_action_pressed("page_next"):
+			change_page(1)
+		elif event.is_action_pressed("page_prev"):
+			change_page(-1)
 		return
 	
 	if event.is_action_pressed("dialogue_proceed"):

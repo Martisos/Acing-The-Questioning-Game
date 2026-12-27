@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TestimonyPart" format=3 uid="uid://bp8b6i14q401d"]
+
+[ext_resource type="Script" uid="uid://nmpyomylpqh5" path="res://scripts/classes/evidence_data.gd" id="1_a6wxb"]
+[ext_resource type="Script" uid="uid://qgn7tnqy110r" path="res://scripts/classes/testimony_part.gd" id="2_gge7a"]
+
+[resource]
+script = ExtResource("2_gge7a")
+text = "I saw what I saw,"
+clickable = false
+metadata/_custom_type_script = "uid://qgn7tnqy110r"

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://b5sowpf7kevj7"]
 
 [ext_resource type="Script" uid="uid://d4i3pu1c2k7d3" path="res://scripts/tooltip.gd" id="1_7dicn"]
+[ext_resource type="FontFile" uid="uid://dsd6tdqj5j7qk" path="res://font/ELEGANT TYPEWRITER Regular.ttf" id="2_wnlnb"]
+[ext_resource type="FontFile" uid="uid://cbl5lgbyxnevc" path="res://font/ELEGANT TYPEWRITER Bold.ttf" id="3_8ur0u"]
+[ext_resource type="FontFile" uid="uid://bdu6oukcykvsd" path="res://font/ELEGANT TYPEWRITER Italic.ttf" id="4_ywu5r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dicn"]
 bg_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
@@ -30,6 +33,9 @@ custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+theme_override_fonts/normal_font = ExtResource("2_wnlnb")
+theme_override_fonts/bold_font = ExtResource("3_8ur0u")
+theme_override_fonts/bold_italics_font = ExtResource("4_ywu5r")
 bbcode_enabled = true
 fit_content = true
 

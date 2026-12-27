@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TestimonyPart" format=3 uid="uid://drddixjpk2ntx"]
+
+[ext_resource type="Script" uid="uid://nmpyomylpqh5" path="res://scripts/classes/evidence_data.gd" id="1_1ftb2"]
+[ext_resource type="Resource" uid="uid://deyg6ieasiuoh" path="res://evidences/test1.tres" id="2_wu2lf"]
+[ext_resource type="Script" uid="uid://qgn7tnqy110r" path="res://scripts/classes/testimony_part.gd" id="3_yn1am"]
+[ext_resource type="Resource" uid="uid://iqvyt7nre6av" path="res://evidences/test3.tres" id="4_ilwpk"]
+
+[resource]
+script = ExtResource("3_yn1am")
+text = "I was inside my house whole day."
+accepted_evidences = Array[ExtResource("1_1ftb2")]([ExtResource("2_wu2lf")])
+success_reaction = "Ohh shit"
+unlock_evidence = ExtResource("4_ilwpk")
+metadata/_custom_type_script = "uid://qgn7tnqy110r"

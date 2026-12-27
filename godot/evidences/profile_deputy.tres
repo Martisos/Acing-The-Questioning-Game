@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EvidenceData" format=3 uid="uid://di73uuhv7nlto"]
+
+[ext_resource type="Script" uid="uid://nmpyomylpqh5" path="res://scripts/classes/evidence_data.gd" id="1_fjhd8"]
+
+[resource]
+script = ExtResource("1_fjhd8")
+id = "profile_deputy"
+title = "Debb Uty' Profile"
+metadata/_custom_type_script = "uid://nmpyomylpqh5"

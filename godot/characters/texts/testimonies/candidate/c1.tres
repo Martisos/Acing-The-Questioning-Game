@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TestimonyData" format=3 uid="uid://4t8ibq4j8xor"]
+
+[ext_resource type="Script" uid="uid://bbiumby8rxb1k" path="res://scripts/classes/testimony_page.gd" id="1_gacas"]
+[ext_resource type="Resource" uid="uid://djh4lv71q1bsg" path="res://characters/texts/pages/candidate/c1_1.tres" id="2_3tc5v"]
+[ext_resource type="Resource" uid="uid://c0numfrc3spr5" path="res://characters/texts/pages/candidate/c1_2.tres" id="3_yqfab"]
+[ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="4_hucog"]
+
+[resource]
+script = ExtResource("4_hucog")
+title = "Test first"
+pages = Array[ExtResource("1_gacas")]([ExtResource("2_3tc5v"), ExtResource("3_yqfab")])
+metadata/_custom_type_script = "uid://mocbg5mxxb2y"

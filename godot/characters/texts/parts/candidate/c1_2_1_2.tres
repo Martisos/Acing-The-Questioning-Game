@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="TestimonyPart" format=3 uid="uid://bvfbi48gs0o4s"]
+
+[ext_resource type="Script" uid="uid://nmpyomylpqh5" path="res://scripts/classes/evidence_data.gd" id="1_545sa"]
+[ext_resource type="Script" uid="uid://qgn7tnqy110r" path="res://scripts/classes/testimony_part.gd" id="2_gkgu1"]
+
+[resource]
+script = ExtResource("2_gkgu1")
+text = "you cannot change this truth."
+metadata/_custom_type_script = "uid://qgn7tnqy110r"

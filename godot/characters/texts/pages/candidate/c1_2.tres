@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TestimonyPage" format=3 uid="uid://c0numfrc3spr5"]
+
+[ext_resource type="Script" uid="uid://bbiumby8rxb1k" path="res://scripts/classes/testimony_page.gd" id="1_v2eet"]
+[ext_resource type="Script" uid="uid://cr2kddghuv7fs" path="res://scripts/classes/testimony_sentence.gd" id="2_nudqm"]
+[ext_resource type="Resource" uid="uid://d3c4ox3m7c377" path="res://characters/texts/sentences/candidate/c1_2_1.tres" id="3_nudqm"]
+
+[resource]
+script = ExtResource("1_v2eet")
+emotion = 1
+sentences = Array[ExtResource("2_nudqm")]([ExtResource("3_nudqm")])
+metadata/_custom_type_script = "uid://bbiumby8rxb1k"

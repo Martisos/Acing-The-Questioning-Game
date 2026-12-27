@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="TestimonySentence" format=3 uid="uid://bcet0qdasdoey"]
 
 [ext_resource type="Script" uid="uid://qgn7tnqy110r" path="res://scripts/classes/testimony_part.gd" id="1_lufw4"]
-[ext_resource type="Resource" uid="uid://drddixjpk2ntx" path="res://texts/parts/mysteryMan/mm1_1_1.tres" id="2_3a4o0"]
-[ext_resource type="Resource" uid="uid://d1vdihd6w00eq" path="res://texts/parts/mysteryMan/mm1_1_2.tres" id="3_2v5ru"]
+[ext_resource type="Resource" uid="uid://drddixjpk2ntx" path="res://characters/texts/parts/candidate/c1_1_1_1.tres" id="2_3a4o0"]
+[ext_resource type="Resource" uid="uid://d1vdihd6w00eq" path="res://characters/texts/parts/candidate/c1_1_2_1.tres" id="3_2v5ru"]
 [ext_resource type="Script" uid="uid://cr2kddghuv7fs" path="res://scripts/classes/testimony_sentence.gd" id="3_tgxpk"]
 
 [resource]
