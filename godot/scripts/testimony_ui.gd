@@ -135,14 +135,6 @@ func _on_evidence_hovered(panel: EvidencePanel) -> void:
 func _on_evidence_unhovered(_panel: EvidencePanel) -> void:
 	tooltip.toggle(false)
 
-func set_dialogue_text(new_text: String) -> void:
-	var whole_text: String = ""
-	for char in new_text:
-		whole_text += char
-		text_label.text = whole_text
-		await get_tree().create_timer(0.1).timeout
-
-
 func play_typewriter(new_text: String, is_reaction: bool) -> void:
 	if typewritter_tween != null:
 		typewritter_tween.kill()

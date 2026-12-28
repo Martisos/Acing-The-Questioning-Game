@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://b1y6omnwepfos"]
+
+[ext_resource type="Texture2D" uid="uid://c31eh3e7jocjk" path="res://icon.svg" id="1_gyfxd"]
+[ext_resource type="Script" uid="uid://cl4vuxc5ahboj" path="res://scripts/cutscenes/cutscene.gd" id="1_p7vau"]
+[ext_resource type="FontFile" uid="uid://c0by4rcnbgac8" path="res://font/JMH Typewriter.otf" id="2_g4s3t"]
+[ext_resource type="FontFile" uid="uid://dh80jtc877uw7" path="res://font/JMH Typewriter-Bold.ttf" id="3_p7vau"]
+
+[node name="Cutscene" type="Control" unique_id=286533403]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p7vau")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1324187755]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2134164863]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Layers" type="Control" parent="." unique_id=1297190420]
+anchors_preset = 0
+
+[node name="Parallax1" type="Parallax2D" parent="Layers" unique_id=1882198291]
+
+[node name="Sprite2D" type="Sprite2D" parent="Layers/Parallax1" unique_id=191038475]
+position = Vector2(188, 318)
+texture = ExtResource("1_gyfxd")
+
+[node name="Parallax2" type="Parallax2D" parent="Layers" unique_id=92003387]
+
+[node name="Sprite2D" type="Sprite2D" parent="Layers/Parallax2" unique_id=189460924]
+position = Vector2(925, 328)
+texture = ExtResource("1_gyfxd")
+
+[node name="Parallax3" type="Parallax2D" parent="Layers" unique_id=1442851931]
+scroll_offset = Vector2(-86, 26)
+
+[node name="Sprite2D" type="Sprite2D" parent="Layers/Parallax3" unique_id=218397151]
+position = Vector2(647, 174)
+texture = ExtResource("1_gyfxd")
+
+[node name="Dialogue" type="Control" parent="." unique_id=982491506]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -98.0
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Dialogue" unique_id=455037037]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.5
+offset_top = -89.5
+offset_right = 506.5
+offset_bottom = 89.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+metadata/_edit_group_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="Dialogue" unique_id=35522389]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -503.5
+offset_top = -86.5
+offset_right = 503.5
+offset_bottom = 86.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+metadata/_edit_group_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="Dialogue" unique_id=1206887353]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.5
+offset_top = -83.5
+offset_right = 500.5
+offset_bottom = 83.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+metadata/_edit_group_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Dialogue/ColorRect3" unique_id=907471181]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="TextLabel" type="RichTextLabel" parent="Dialogue/ColorRect3/MarginContainer" unique_id=275602735]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_g4s3t")
+theme_override_fonts/bold_italics_font = ExtResource("3_p7vau")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "Hmmmm"
+visible_characters_behavior = 1
+
+[node name="Name" type="Control" parent="." unique_id=1645031795]
+anchors_preset = 0
+offset_left = 944.0
+offset_top = 61.0
+offset_right = 944.0
+offset_bottom = 61.0
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Name" unique_id=1025705559]
+layout_mode = 0
+offset_left = -192.0
+offset_top = -37.0
+offset_right = 208.0
+offset_bottom = 39.0
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Name" unique_id=1246743308]
+layout_mode = 0
+offset_left = -189.0
+offset_top = -34.0
+offset_right = 208.0
+offset_bottom = 36.0
+color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Name" unique_id=1505826453]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.0
+offset_top = -31.0
+offset_right = 208.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02745098, 0.03137255, 0.1764706, 1)
+
+[node name="NameLabel" type="RichTextLabel" parent="Name/ColorRect3" unique_id=1631888869]
+layout_mode = 0
+offset_right = 394.0
+offset_bottom = 64.0
+theme_override_fonts/normal_font = ExtResource("2_g4s3t")
+theme_override_fonts/bold_italics_font = ExtResource("3_p7vau")
+theme_override_font_sizes/normal_font_size = 32
+text = "Detective"
+horizontal_alignment = 1
+vertical_alignment = 1

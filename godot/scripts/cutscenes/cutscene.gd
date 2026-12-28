@@ -1,0 +1,114 @@
+extends Control
+
+signal proceed_pressed
+signal name_label_changed
+
+var current_name: String = ""
+var current_text: String = ""
+
+var typewritter_tween: Tween
+var name_tween: Tween
+
+var name_shown: bool = false
+var name_shown_x: float
+var name_hidden_x: float
+var name_slide_tween: Tween
+
+
+@onready var name_node: Control = $Name
+@onready var layers_node: Control = $Layers
+@onready var texture_rect: TextureRect = $TextureRect
+@onready var background: ColorRect = $Background
+@onready var text_label: RichTextLabel = $Dialogue/ColorRect3/MarginContainer/TextLabel
+@onready var name_label: RichTextLabel = $Name/ColorRect3/NameLabel
+
+func write_dialogues() -> void:
+	await dialogue("Anna123123", "whoaaaaaaaaaaaaaaaa")
+	await dialogue("Borg312123123 An", "...", 2)
+	await dialogue("", "im text whoaaaaaaaaaaaaaaaa")
+	await dialogue("Anna123123", "asdasdasdasdasd asdasdasd A")
+
+func _ready() -> void:
+	name_shown_x = name_node.position.x
+	name_hidden_x = name_shown_x + 400.0
+	name_node.position.x = name_hidden_x
+	name_label.text = ""
+	
+	write_dialogues()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("dialogue_proceed"):
+		if typewritter_tween != null and typewritter_tween.is_running():
+			typewritter_tween.kill()
+			text_label.visible_characters = -1
+			return
+		proceed_pressed.emit()
+
+func change_background_color_to_white(i: bool) -> void:
+	if i: 
+		background.color = Color("d9d9d9")
+	else:
+		background.color = Color("07082d")
+
+func dialogue(name: String, text: String, speed: float = 1.0) -> void:
+	text_label.clear()
+	
+	if name == "":
+		name_shown = false
+		change_name_label(name_shown)
+		change_name("")
+	
+	if name != current_name:
+		if name_label.text == "":
+			name_shown = true
+			await change_name_label(name_shown)
+		change_name(name)
+		await get_tree().create_timer((name.length() * 0.03)).timeout
+	play_typewriter(text, speed)
+	await proceed_pressed
+
+func change_name(name: String) -> void:
+	current_name = name
+	if name_tween != null:
+		name_tween.kill()
+	
+	name_label.text = name
+	name_label.visible_characters = 0
+	
+	var total_chars: int = name_label.get_total_character_count()
+	if total_chars == 0:
+		name_label.visible_characters = -1
+		return
+	
+	name_tween = create_tween()
+	name_tween.tween_property(name_label, "visible_characters", total_chars, total_chars * 0.03)
+	name_tween.finished.connect(func(): name_label.visible_characters = -1)
+
+func change_background_img(img: Texture2D) -> void:
+	#change background img + 3 paralells animation
+	pass
+
+func change_name_label(state: bool) -> void:
+	var new_pos: float = name_node.position.x - 400.0 if state else name_node.position.x + 400.0
+	var tween: Tween = create_tween()
+	tween.tween_property(name_node, "position:x", new_pos, 0.3)\
+		.set_ease(Tween.EASE_OUT)\
+		.set_trans(Tween.TRANS_CUBIC)
+	await tween.finished
+	tween.finished.connect(func(): name_label_changed.emit())
+
+func play_typewriter(new_text: String, speed: float) -> void:
+	if typewritter_tween != null:
+		typewritter_tween.kill()
+	
+	text_label.text = new_text
+	text_label.visible_characters = 0
+	
+	var total_chars: int = text_label.get_total_character_count()
+	if total_chars == 0:
+		text_label.visible_characters = -1
+		return
+	
+	typewritter_tween = create_tween()
+	typewritter_tween.tween_property(text_label, "visible_characters", total_chars, total_chars * 0.03 * speed)
+	typewritter_tween.finished.connect(func(): text_label.visible_characters = -1)
