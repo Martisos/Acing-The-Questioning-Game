@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b1y6omnwepfos"]
 
-[ext_resource type="Texture2D" uid="uid://c31eh3e7jocjk" path="res://icon.svg" id="1_gyfxd"]
 [ext_resource type="Script" uid="uid://cl4vuxc5ahboj" path="res://scripts/cutscenes/cutscene.gd" id="1_p7vau"]
 [ext_resource type="FontFile" uid="uid://c0by4rcnbgac8" path="res://font/JMH Typewriter.otf" id="2_g4s3t"]
+[ext_resource type="PackedScene" uid="uid://b4wjtyq6pqy8b" path="res://scenes/cutscenes/cutscene_screen.tscn" id="2_p7vau"]
 [ext_resource type="FontFile" uid="uid://dh80jtc877uw7" path="res://font/JMH Typewriter-Bold.ttf" id="3_p7vau"]
 
 [node name="Cutscene" type="Control" unique_id=286533403]
@@ -27,27 +27,11 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Layers" type="Control" parent="." unique_id=1297190420]
+[node name="ParalellScenes" type="Control" parent="." unique_id=1297190420]
 anchors_preset = 0
 
-[node name="Parallax1" type="Parallax2D" parent="Layers" unique_id=1882198291]
-
-[node name="Sprite2D" type="Sprite2D" parent="Layers/Parallax1" unique_id=191038475]
-position = Vector2(188, 318)
-texture = ExtResource("1_gyfxd")
-
-[node name="Parallax2" type="Parallax2D" parent="Layers" unique_id=92003387]
-
-[node name="Sprite2D" type="Sprite2D" parent="Layers/Parallax2" unique_id=189460924]
-position = Vector2(925, 328)
-texture = ExtResource("1_gyfxd")
-
-[node name="Parallax3" type="Parallax2D" parent="Layers" unique_id=1442851931]
-scroll_offset = Vector2(-86, 26)
-
-[node name="Sprite2D" type="Sprite2D" parent="Layers/Parallax3" unique_id=218397151]
-position = Vector2(647, 174)
-texture = ExtResource("1_gyfxd")
+[node name="CutsceneScreen" parent="ParalellScenes" unique_id=1045073391 instance=ExtResource("2_p7vau")]
+layout_mode = 0
 
 [node name="Dialogue" type="Control" parent="." unique_id=982491506]
 layout_mode = 1

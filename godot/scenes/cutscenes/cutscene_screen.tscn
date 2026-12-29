@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b4wjtyq6pqy8b"]
+
+[ext_resource type="Texture2D" uid="uid://c31eh3e7jocjk" path="res://icon.svg" id="1_lypdt"]
+[ext_resource type="Script" uid="uid://dcnyfd3dl17p" path="res://scripts/cutscenes/cutscene_screen.gd" id="1_vixcs"]
+
+[node name="CutsceneScreen" type="Control" unique_id=1045073391]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("1_vixcs")
+
+[node name="Parallax1" type="Parallax2D" parent="." unique_id=584823091]
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax1" unique_id=360316988]
+position = Vector2(943, 359)
+texture = ExtResource("1_lypdt")
+
+[node name="Parallax2" type="Parallax2D" parent="." unique_id=115230888]
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2" unique_id=1319543746]
+position = Vector2(581, 206)
+texture = ExtResource("1_lypdt")
+
+[node name="Parallax3" type="Parallax2D" parent="." unique_id=297386002]
+scroll_offset = Vector2(-86, 26)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax3" unique_id=1277823378]
+position = Vector2(297, 332)
+texture = ExtResource("1_lypdt")

@@ -23,10 +23,10 @@ var name_slide_tween: Tween
 @onready var name_label: RichTextLabel = $Name/ColorRect3/NameLabel
 
 func write_dialogues() -> void:
-	await dialogue("Anna123123", "whoaaaaaaaaaaaaaaaa")
-	await dialogue("Borg312123123 An", "...", 2)
-	await dialogue("", "im text whoaaaaaaaaaaaaaaaa")
-	await dialogue("Anna123123", "asdasdasdasdasd asdasdasd A")
+	await dialogue("Anna123123", "Hiiii, welcome to super shop!!!")
+	await dialogue("", "When you enter the shop you see a welcoming face on the shopkeeper")
+	await dialogue("Borg312123123 An", "...        \nHi.", 2)
+	await dialogue("Anna123123", "Do you want a new cat? Dog? Idea for a game?")
 
 func _ready() -> void:
 	name_shown_x = name_node.position.x
@@ -55,6 +55,7 @@ func dialogue(name: String, text: String, speed: float = 1.0) -> void:
 	
 	if name == "":
 		name_shown = false
+		text = "[color=#8A8B99]" + text + "[/color]"
 		change_name_label(name_shown)
 		change_name("")
 	
