@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cl4vuxc5ahboj" path="res://scripts/cutscenes/cutscene.gd" id="1_p7vau"]
 [ext_resource type="FontFile" uid="uid://c0by4rcnbgac8" path="res://font/JMH Typewriter.otf" id="2_g4s3t"]
-[ext_resource type="PackedScene" uid="uid://b4wjtyq6pqy8b" path="res://scenes/cutscenes/cutscene_screen.tscn" id="2_p7vau"]
+[ext_resource type="PackedScene" uid="uid://bs35eaisrygc5" path="res://scenes/cutscenes/ready_scenes/1_cutscene_screen.tscn" id="2_s8bdp"]
 [ext_resource type="FontFile" uid="uid://dh80jtc877uw7" path="res://font/JMH Typewriter-Bold.ttf" id="3_p7vau"]
 
 [node name="Cutscene" type="Control" unique_id=286533403]
@@ -13,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_p7vau")
+scenes_screens = Array[PackedScene]([ExtResource("2_s8bdp"), ExtResource("2_s8bdp")])
 
 [node name="Background" type="ColorRect" parent="." unique_id=1324187755]
 layout_mode = 1
@@ -27,11 +28,8 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="ParalellScenes" type="Control" parent="." unique_id=1297190420]
+[node name="ParalellObjects" type="Control" parent="." unique_id=1297190420]
 anchors_preset = 0
-
-[node name="CutsceneScreen" parent="ParalellScenes" unique_id=1045073391 instance=ExtResource("2_p7vau")]
-layout_mode = 0
 
 [node name="Dialogue" type="Control" parent="." unique_id=982491506]
 layout_mode = 1
@@ -113,6 +111,7 @@ theme_override_fonts/bold_italics_font = ExtResource("3_p7vau")
 theme_override_font_sizes/normal_font_size = 38
 bbcode_enabled = true
 text = "Hmmmm"
+scroll_active = false
 visible_characters_behavior = 1
 
 [node name="Name" type="Control" parent="." unique_id=1645031795]

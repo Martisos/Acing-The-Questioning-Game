@@ -14,6 +14,7 @@ var name_shown_x: float
 var name_hidden_x: float
 var name_slide_tween: Tween
 
+var cutscene_slide_counter: int = 0
 
 @onready var name_node: Control = $Name
 @onready var layers_node: Control = $Layers
@@ -21,11 +22,16 @@ var name_slide_tween: Tween
 @onready var background: ColorRect = $Background
 @onready var text_label: RichTextLabel = $Dialogue/ColorRect3/MarginContainer/TextLabel
 @onready var name_label: RichTextLabel = $Name/ColorRect3/NameLabel
+@onready var paralell_objects: Control = $ParalellObjects
+
+@export var scenes_screens: Array[PackedScene] = []
 
 func write_dialogues() -> void:
+	change_background_img(preload("uid://dmr171stasg8q"))
 	await dialogue("Anna123123", "Hiiii, welcome to super shop!!!")
-	await dialogue("", "When you enter the shop you see a welcoming face on the shopkeeper")
+	await dialogue("", "When you enter the shop you see a happy face welcoming you idk i got too poetic. asdasdasdasdasdasdasd asdasda ds")
 	await dialogue("Borg312123123 An", "...        \nHi.", 2)
+	change_background_img(preload("uid://dmr171stasg8q"))
 	await dialogue("Anna123123", "Do you want a new cat? Dog? Idea for a game?")
 
 func _ready() -> void:
@@ -33,7 +39,6 @@ func _ready() -> void:
 	name_hidden_x = name_shown_x + 400.0
 	name_node.position.x = name_hidden_x
 	name_label.text = ""
-	
 	write_dialogues()
 
 func _input(event: InputEvent) -> void:
@@ -86,8 +91,12 @@ func change_name(name: String) -> void:
 	name_tween.finished.connect(func(): name_label.visible_characters = -1)
 
 func change_background_img(img: Texture2D) -> void:
-	#change background img + 3 paralells animation
-	pass
+	for child in paralell_objects.get_children():
+		child.queue_free()
+	var scene = scenes_screens[cutscene_slide_counter].instantiate()
+	paralell_objects.add_child(scene)
+	scene.show_paralaxes()
+	cutscene_slide_counter += 1
 
 func change_name_label(state: bool) -> void:
 	var new_pos: float = name_node.position.x - 400.0 if state else name_node.position.x + 400.0
