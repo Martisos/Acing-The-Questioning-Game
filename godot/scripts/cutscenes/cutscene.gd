@@ -73,21 +73,28 @@ func dialogue(name: String, text: String, speed: float = 1.0) -> void:
 	play_typewriter(text, speed)
 	await proceed_pressed
 
-func change_name(name: String) -> void:
-	current_name = name
+func change_name(new_name: String) -> void:
 	if name_tween != null:
 		name_tween.kill()
 	
-	name_label.text = name
-	name_label.visible_characters = 0
-	
-	var total_chars: int = name_label.get_total_character_count()
-	if total_chars == 0:
-		name_label.visible_characters = -1
-		return
-	
 	name_tween = create_tween()
-	name_tween.tween_property(name_label, "visible_characters", total_chars, total_chars * 0.03)
+	var old_len: int = name_label.get_total_character_count()
+	
+	if old_len > 0:
+		var start_chars: int = old_len if name_label.visible_characters == -1 else name_label.visible_characters
+		name_label.visible_characters = start_chars
+		if start_chars > 0:
+			name_tween.tween_property(name_label, "visible_characters", 0, start_chars * 0.015)
+	
+	name_tween.tween_callback(func():
+		name_label.text = new_name
+		name_label.visible_characters = 0
+	)
+	
+	var new_len: int = new_name.length()
+	if new_len > 0:
+		name_tween.tween_property(name_label, "visible_characters", new_len, new_len * 0.015)
+	
 	name_tween.finished.connect(func(): name_label.visible_characters = -1)
 
 func change_background_img(img: Texture2D) -> void:

@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var evidence_list: VBoxContainer = $Evidence/ColorRect3/MarginContainer/ScrollContainer/EvidenceList
 @onready var tooltip: PanelContainer = $Tooltip
 @onready var pages_container: HBoxContainer = $"SentenceNumber/ColorRect3/MarginContainer/Pages Container"
+@onready var name_node: Control = $Name
 
 var current_character: Character = null
 var current_page_index: int = 0
@@ -20,7 +21,7 @@ var evidence_panel_scene:PackedScene =  preload("uid://ck0yma6ys71y8")
 enum Mode { TESTIMONY, TYPING_REACTION, WAITING_PROCEED}
 var current_mode: Mode = Mode.TESTIMONY
 var typewritter_tween: Tween = null
-
+var name_tween: Tween = null
 
 
 func _ready() -> void:
@@ -88,7 +89,7 @@ func show_character(character: Character) -> void:
 	if not progress.has(character.data.id):
 		progress[character.data.id] = 0
 	
-	name_label.text = character.data.display_name
+	change_name(character.data.display_name)
 	
 	update_testimony_display()
 
@@ -134,6 +135,30 @@ func _on_evidence_hovered(panel: EvidencePanel) -> void:
 
 func _on_evidence_unhovered(_panel: EvidencePanel) -> void:
 	tooltip.toggle(false)
+
+func change_name(new_name: String) -> void:
+	if name_tween != null:
+		name_tween.kill()
+	
+	name_tween = create_tween()
+	var old_len: int = name_label.get_total_character_count()
+	
+	if old_len > 0:
+		var start_chars: int = old_len if name_label.visible_characters == -1 else name_label.visible_characters
+		name_label.visible_characters = start_chars
+		if start_chars > 0:
+			name_tween.tween_property(name_label, "visible_characters", 0, start_chars * 0.03)
+	
+	name_tween.tween_callback(func():
+		name_label.text = new_name
+		name_label.visible_characters = 0
+	)
+	
+	var new_len: int = new_name.length()
+	if new_len > 0:
+		name_tween.tween_property(name_label, "visible_characters", new_len, new_len * 0.03)
+	
+	name_tween.finished.connect(func(): name_label.visible_characters = -1)
 
 func play_typewriter(new_text: String, is_reaction: bool) -> void:
 	if typewritter_tween != null:
