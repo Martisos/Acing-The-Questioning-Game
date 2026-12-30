@@ -18,10 +18,14 @@ characters = [NodePath("CharactersLayer/Character"), NodePath("CharactersLayer/C
 repeat_size = Vector2(4608, 0)
 repeat_times = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1222402554]
+[node name="BackgroundLayer" type="Sprite2D" parent="Background" unique_id=1222402554]
 position = Vector2(2304, 319)
 scale = Vector2(1, 1.0154321)
 texture = ExtResource("1_nnsk1")
+
+[node name="Layer1" type="Sprite2D" parent="Background" unique_id=1604155178]
+
+[node name="Layer2" type="Sprite2D" parent="Background" unique_id=842899405]
 
 [node name="Tooltip" parent="." unique_id=1461944383 instance=ExtResource("8_4mrxx")]
 

@@ -74,6 +74,9 @@ func dialogue(name: String, text: String, speed: float = 1.0) -> void:
 	await proceed_pressed
 
 func change_name(new_name: String) -> void:
+	
+	current_name = new_name
+	
 	if name_tween != null:
 		name_tween.kill()
 	

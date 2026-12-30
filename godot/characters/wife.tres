@@ -1,10 +1,14 @@
 [gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://crlohhfouo1to"]
 
 [ext_resource type="Script" uid="uid://dwljqunpr0djh" path="res://scripts/classes/character_data.gd" id="1_31wit"]
+[ext_resource type="Texture2D" uid="uid://bkhw87oj1uimq" path="res://textures/characters/wife.png" id="2_guexx"]
 [ext_resource type="Script" uid="uid://mocbg5mxxb2y" path="res://testimony_data.gd" id="2_oonw7"]
+[ext_resource type="Texture2D" uid="uid://c31eh3e7jocjk" path="res://icon.svg" id="3_guexx"]
 
 [resource]
 script = ExtResource("1_31wit")
 id = "wife"
 display_name = "Maya Orswaiv"
+sprite_normal = ExtResource("2_guexx")
+sprite_stressing = ExtResource("3_guexx")
 metadata/_custom_type_script = "uid://dwljqunpr0djh"
