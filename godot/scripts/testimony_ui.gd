@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var tooltip: PanelContainer = $Tooltip
 @onready var pages_container: HBoxContainer = $"SentenceNumber/ColorRect3/MarginContainer/Pages Container"
 @onready var name_node: Control = $Name
+@onready var scroll_container: ScrollContainer = $Evidence/ColorRect3/MarginContainer/ScrollContainer
 
 var current_character: Character = null
 var current_page_index: int = 0
@@ -23,8 +24,13 @@ var current_mode: Mode = Mode.TESTIMONY
 var typewritter_tween: Tween = null
 var name_tween: Tween = null
 
+var scroll_tween: Tween = null
+var target_scroll: float = 0.0
+
+
 
 func _ready() -> void:
+	scroll.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text_label.bbcode_enabled = true
 	var invisible_scrollbar_theme = Theme.new()
 	var empty_stylebox = StyleBoxEmpty.new()
@@ -240,7 +246,35 @@ func change_page(direction: int) -> void:
 	current_page_index = wrapi(current_page_index + direction, 0, pages_count)
 	update_testimony_display()
 
+func smooth_scroll(delta: float) -> void:
+	var v_bar = scroll_container.get_v_scroll_bar()
+	var max_scroll : float = maxf(0.0, v_bar.max_value - v_bar.page)
+	if max_scroll <= 0.0:
+		return
+	
+	if scroll_tween == null or not scroll_tween.is_running():
+		target_scroll = scroll.scroll_vertical
+	
+	target_scroll = clampf(target_scroll + delta, 0.0, max_scroll)
+	
+	if scroll_tween != null:
+		scroll_tween.kill()
+	
+	scroll_tween = create_tween()
+	scroll_tween.tween_property(scroll, "scroll_vertical", int(target_scroll), 0.2)\
+	.set_ease(Tween.EASE_OUT)\
+	. set_trans(Tween.TRANS_CUBIC)
+
 func _input(event: InputEvent) -> void:
+	
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			if scroll.get_global_rect().has_point(scroll.get_global_mouse_position()):
+				var dir: float = -1.0 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0
+				smooth_scroll(dir * 100.0)
+				get_viewport().set_input_as_handled()
+				return
+	
 	if current_mode == Mode.TESTIMONY:
 		if event.is_action_pressed("page_next"):
 			change_page(1)

@@ -9,12 +9,15 @@
 [ext_resource type="Resource" uid="uid://di73uuhv7nlto" path="res://evidences/profile_deputy.tres" id="7_jcefv"]
 [ext_resource type="Resource" uid="uid://vv7j5mupapn1" path="res://evidences/profile_oldMan.tres" id="8_4feaf"]
 [ext_resource type="Resource" uid="uid://csbq7b0j2xqjm" path="res://evidences/profile_wife.tres" id="9_id53s"]
+[ext_resource type="Resource" uid="uid://c28vdfaqe45qm" path="res://evidences/test4.tres" id="9_yl5j8"]
+[ext_resource type="Resource" uid="uid://bks0u8mi57sgq" path="res://evidences/test5.tres" id="10_bunb5"]
 [ext_resource type="FontFile" uid="uid://c0by4rcnbgac8" path="res://font/JMH Typewriter.otf" id="10_yl5j8"]
+[ext_resource type="Resource" uid="uid://bwmudcr2vndu3" path="res://evidences/test6.tres" id="11_5gcil"]
 [ext_resource type="FontFile" uid="uid://dh80jtc877uw7" path="res://font/JMH Typewriter-Bold.ttf" id="11_bunb5"]
 
 [node name="TestimonyUI" type="CanvasLayer" unique_id=2106166242]
 script = ExtResource("1_xy7na")
-starting_evidences = Array[ExtResource("2_avo15")]([ExtResource("3_ge6rw"), ExtResource("4_ceyxm"), ExtResource("6_e0vhd"), ExtResource("9_id53s"), ExtResource("7_jcefv"), ExtResource("8_4feaf")])
+starting_evidences = Array[ExtResource("2_avo15")]([ExtResource("3_ge6rw"), ExtResource("4_ceyxm"), ExtResource("6_e0vhd"), ExtResource("9_id53s"), ExtResource("7_jcefv"), ExtResource("8_4feaf"), ExtResource("9_yl5j8"), ExtResource("10_bunb5"), ExtResource("11_5gcil")])
 
 [node name="Dialogue" type="Control" parent="." unique_id=1318572378]
 layout_mode = 3
