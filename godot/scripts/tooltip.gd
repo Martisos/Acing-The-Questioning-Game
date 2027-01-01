@@ -9,11 +9,24 @@ var description: String = "Evidence Description long long text so long omg long 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	resized.connect(func():
+		if visible:
+			update_position()
+	)
 	hide()
 
 func _input(event: InputEvent) -> void:
 	if visible and event is InputEventMouseMotion:
-		global_position = get_global_mouse_position() + Vector2(25, 0)
+		update_position()
+
+func update_position() -> void:
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var pos: Vector2 = get_global_mouse_position() + Vector2(25, 0)
+	var margin: float = 10.0
+	
+	pos.x = clampf(pos.x, margin, maxf(margin, viewport_size.x - size.x - margin))
+	pos.y = clampf(pos.y, margin, maxf(margin, viewport_size.y - size.y - margin))
+	global_position = pos
 
 func change_evidence(new_title: String, new_desc: String) -> void:
 	title = new_title
